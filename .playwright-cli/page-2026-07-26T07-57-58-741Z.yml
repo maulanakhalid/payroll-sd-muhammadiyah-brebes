@@ -1,0 +1,29 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: PS
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: Sistem Informasi Sekolah
+        - paragraph [ref=e10]: Portal Payroll
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Satu pintu, akses sesuai peran
+      - heading "Administrasi sekolah. Lebih rapi, lebih jelas." [level=1] [ref=e13]: Administrasi sekolah.Lebih rapi, lebih jelas.
+      - paragraph [ref=e14]: Administrator, kepala sekolah, dan guru masuk dari halaman yang sama. Portal otomatis menampilkan ruang kerja sesuai hak akses akun.
+    - paragraph [ref=e15]: © 2026 Sistem Informasi Sekolah
+  - generic [ref=e17]:
+    - paragraph [ref=e18]: Selamat datang
+    - heading "Masuk ke portal" [level=2] [ref=e19]
+    - paragraph [ref=e20]: Gunakan akun sekolah Anda. Hak akses akan ditentukan otomatis—karena pengguna seharusnya tidak perlu menebak dirinya sendiri.
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: Alamat email
+        - textbox "Alamat email" [active] [ref=e24]:
+          - /placeholder: nama@sekolah.id
+      - generic [ref=e25]:
+        - generic [ref=e26]: Kata sandi
+        - textbox "Kata sandi" [ref=e27]:
+          - /placeholder: Masukkan kata sandi
+      - generic [ref=e28]:
+        - checkbox "Ingat saya" [ref=e29]
+        - text: Ingat saya
+      - button "Masuk" [ref=e30]

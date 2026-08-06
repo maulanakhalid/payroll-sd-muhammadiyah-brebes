@@ -1,0 +1,7 @@
+@extends('layouts.portal')
+@section('title','Edit Pengajuan Izin')
+@section('eyebrow','Kehadiran')
+@section('page-title','Edit Pengajuan Izin')
+@section('content')
+<div class="mx-auto max-w-4xl"><a href="{{ route('admin.leave-requests.index') }}" class="mb-5 inline-flex items-center gap-1 text-sm font-bold text-slate-500"><x-guru.icon name="arrow" class="size-4 rotate-180"/> Kembali</a><form action="{{ route('admin.leave-requests.update',$leaveRequest) }}" method="POST" enctype="multipart/form-data" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">@csrf @method('PUT')<div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#d98e00]">{{ $leaveRequest->jenis }}</p><h2 class="mt-2 text-xl font-extrabold text-[#17233c]">Perbarui detail pengajuan</h2></div><span class="w-fit rounded-full bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-600">{{ $leaveRequest->status }}</span></div>@include('admin.leave-requests._form')<div class="mt-8 flex justify-end gap-3 border-t border-slate-100 pt-6"><a href="{{ route('admin.leave-requests.index') }}" class="flex h-12 items-center rounded-xl border border-slate-200 px-5 text-sm font-bold text-slate-600">Batal</a><button class="h-12 rounded-xl bg-[#17233c] px-6 text-sm font-extrabold text-white">Simpan perubahan</button></div></form></div>
+@endsection

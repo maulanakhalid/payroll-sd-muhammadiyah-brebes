@@ -1,0 +1,20 @@
+@extends('layouts.portal')
+@section('title','Nominal Khusus Guru')
+@section('eyebrow','Konfigurasi Payroll')
+@section('page-title','Nominal Khusus Guru')
+@section('content')
+<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-100 p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
+            <form method="GET" class="grid flex-1 gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(200px,1fr)_220px_220px_auto]"><input name="q" value="{{ request('q') }}" placeholder="Cari guru atau komponen…" class="h-11 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-[#d98e00] focus:ring-4 focus:ring-amber-100"><select name="guru_id" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Semua guru</option>@foreach($gurus as $guru)<option value="{{ $guru->id }}" @selected((string)request('guru_id')===(string)$guru->id)>{{ $guru->kode_guru }} — {{ $guru->user->name }}</option>@endforeach</select><select name="salary_component_id" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Semua komponen</option>@foreach($components as $component)<option value="{{ $component->id }}" @selected((string)request('salary_component_id')===(string)$component->id)>{{ $component->nama_komponen }}</option>@endforeach</select><button class="h-11 rounded-xl bg-slate-100 px-4 text-xs font-extrabold text-slate-700">Terapkan</button></form>
+            <a href="{{ route('admin.guru-salary-components.create') }}" class="inline-flex h-11 items-center justify-center rounded-xl bg-[#17233c] px-5 text-sm font-extrabold text-white">+ Tambah nominal</a>
+        </div>
+        @if(request()->hasAny(['q','guru_id','salary_component_id']))<a href="{{ route('admin.guru-salary-components.index') }}" class="mt-3 inline-block text-xs font-bold text-[#9b6500]">Bersihkan filter</a>@endif
+    </div>
+    <div class="overflow-x-auto"><table class="min-w-[800px] w-full text-left"><thead class="bg-slate-50 text-[10px] font-extrabold uppercase tracking-[.12em] text-slate-400"><tr><th class="px-6 py-3.5">Guru</th><th class="px-4 py-3.5">Komponen</th><th class="px-4 py-3.5">Nominal default</th><th class="px-4 py-3.5">Nominal khusus</th><th class="px-6 py-3.5 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">
+        @forelse($guruSalaryComponents as $item)<tr class="hover:bg-slate-50/70"><td class="px-6 py-4"><p class="text-sm font-bold text-slate-800">{{ $item->guru->user->name }}</p><p class="mt-1 text-xs text-slate-400">{{ $item->guru->kode_guru }}</p></td><td class="px-4 py-4 text-sm font-semibold text-slate-700">{{ $item->component->nama_komponen }}</td><td class="px-4 py-4 text-sm text-slate-500">Rp {{ number_format((float)$item->component->default_nominal,0,',','.') }}</td><td class="px-4 py-4 text-sm font-extrabold text-[#17233c]">{{ $item->nominal_override === null ? 'Mengikuti default' : 'Rp '.number_format((float)$item->nominal_override,0,',','.') }}</td><td class="px-6 py-4"><div class="flex justify-end gap-2"><a href="{{ route('admin.guru-salary-components.edit',$item) }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">Edit</a><form action="{{ route('admin.guru-salary-components.destroy',$item) }}" method="POST" data-confirm="Hapus nominal khusus ini?" data-confirm-title="Hapus nominal khusus" data-confirm-button="Ya, hapus" data-confirm-danger="true">@csrf @method('DELETE')<button class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600">Hapus</button></form></div></td></tr>
+        @empty<tr><td colspan="5" class="px-6 py-16 text-center text-sm text-slate-400">Belum ada nominal khusus yang sesuai.</td></tr>@endforelse
+    </tbody></table></div>
+    @if($guruSalaryComponents->hasPages())<div class="border-t border-slate-100 px-5 py-4">{{ $guruSalaryComponents->links() }}</div>@endif
+</section>
+@endsection

@@ -1,0 +1,51 @@
+- generic [active] [ref=f1e1]:
+  - navigation [ref=f1e3]:
+    - link "Ruang Guru" [ref=f1e5] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/guru
+    - button "Menu pengguna" [ref=f1e10] [cursor=pointer]:
+      - img "Avatar Codex UI Test" [ref=f1e11]
+  - main [ref=f1e14]:
+    - generic [ref=f1e16]:
+      - generic [ref=f1e18]:
+        - heading "Halo, Codex" [level=1] [ref=f1e19]
+        - paragraph [ref=f1e20]: Kamis, 23 Juli 2026
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - generic [ref=f1e24]:
+            - generic [ref=f1e25]: Status hari ini
+            - heading "Belum presensi masuk" [level=2] [ref=f1e26]
+            - paragraph [ref=f1e27]: Siapkan kamera dan aktifkan GPS sebelum memulai.
+          - link "Buka presensi" [ref=f1e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/guru/absensi
+        - region "Ringkasan bulan ini" [ref=f1e32]:
+          - article [ref=f1e33]:
+            - generic [ref=f1e37]:
+              - strong [ref=f1e38]: "0"
+              - text: Hadir bulan ini
+          - article [ref=f1e39]:
+            - generic [ref=f1e43]:
+              - strong [ref=f1e44]: "0"
+              - text: Izin menunggu
+        - generic [ref=f1e45]:
+          - generic [ref=f1e46]:
+            - generic [ref=f1e47]:
+              - generic [ref=f1e48]: Agenda
+              - heading "Jadwal berikutnya" [level=2] [ref=f1e49]
+            - link "Lihat semua" [ref=f1e50] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/guru/jadwal-mengajar
+          - generic [ref=f1e54]:
+            - strong [ref=f1e55]: Tidak ada jadwal lagi hari ini
+            - generic [ref=f1e56]: Waktu bernapas juga bagian dari pekerjaan.
+        - generic [ref=f1e57]:
+          - generic [ref=f1e59]:
+            - generic [ref=f1e60]: Akses cepat
+            - heading "Kebutuhan guru" [level=2] [ref=f1e61]
+          - generic [ref=f1e62]:
+            - link "Riwayat" [ref=f1e63] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/guru/riwayat-presensi
+            - link "Ajukan izin" [ref=f1e67] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/guru/pengajuan-izin/create
+            - link "Slip gaji" [ref=f1e71] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/guru/slip-gaji
+  - generic:
+    - status

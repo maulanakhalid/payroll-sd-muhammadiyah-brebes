@@ -1,0 +1,28 @@
+- generic [active] [ref=e1]:
+  - main [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: Ruang Guru
+        - heading "Masuk ke akun Anda" [level=1] [ref=e9]
+      - generic [ref=e13]:
+        - generic [ref=e17]:
+          - generic [ref=e20]:
+            - generic [ref=e24]:
+              - text: Alamat email
+              - superscript [ref=e25]: "*"
+            - textbox "Alamat email*" [ref=e29]: work.ramsy@gmail.com
+          - generic [ref=e32]:
+            - generic [ref=e36]:
+              - text: Kata sandi
+              - superscript [ref=e37]: "*"
+            - generic [ref=e39]:
+              - textbox "Kata sandi*" [ref=e41]: password
+              - generic [ref=e43]:
+                - button "Tampilkan kata sandi" [disabled]
+          - generic [ref=e53]:
+            - checkbox "Ingat saya" [disabled]
+            - generic [ref=e55]: Ingat saya
+        - generic [ref=e60]:
+          - button "Masuk" [disabled]
+  - generic:
+    - status
